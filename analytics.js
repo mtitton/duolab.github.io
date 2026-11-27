@@ -4,6 +4,7 @@ let choice=null, started=false;
 try{choice=localStorage.getItem(KEY)}catch{}
 const banner=document.getElementById("cookie-banner");
 const open=document.getElementById("cookie-settings");
+if(!banner||!open)return;
 const accept=document.getElementById("cookie-accept");
 const reject=document.getElementById("cookie-reject");
 function start(){
@@ -26,6 +27,6 @@ window.duolabTrack=(event,params={})=>{if(choice==="accepted"&&started)gtag("eve
 open.addEventListener("click",()=>{banner.hidden=false;accept.focus()});
 accept.addEventListener("click",()=>choose("accepted"));reject.addEventListener("click",()=>choose("rejected"));
 if(choice==="accepted")start();else if(choice!=="rejected")banner.hidden=false;
-document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const href=a.getAttribute("href")||"";const card=a.closest(".project");const name=card?.querySelector("h3")?.textContent;const product=["Quando","Onde","Jadeu"].includes(name)?name:"unknown";if(a.hasAttribute("data-wa"))duolabTrack("whatsapp_click",{placement:a.classList.contains("floating-wa")?"floating":"contact"});else if(href==="mailto:contato@duolabdigital.com.br")duolabTrack("email_click");else if(href==="mailto:suporte@duolabdigital.com.br")duolabTrack("support_click");else if(href.startsWith("https://apps.apple.com/"))duolabTrack("app_store_click",{product});else if(href.startsWith("https://play.google.com/"))duolabTrack("google_play_click",{product});});
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const href=a.getAttribute("href")||"";const card=a.closest(".project");const name=card?.querySelector("h3")?.textContent||document.querySelector("[data-product]")?.dataset.product;const product=["Quando","Onde","Jadeu"].includes(name)?name:"unknown";if(a.hasAttribute("data-wa"))duolabTrack("whatsapp_click",{placement:a.classList.contains("floating-wa")?"floating":"contact"});else if(href==="mailto:contato@duolabdigital.com.br")duolabTrack("email_click");else if(href==="mailto:suporte@duolabdigital.com.br")duolabTrack("support_click");else if(href.startsWith("https://apps.apple.com/"))duolabTrack("app_store_click",{product});else if(href.startsWith("https://play.google.com/"))duolabTrack("google_play_click",{product});});
 if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&choice==="accepted"&&started){duolabTrack(entry.target.id==="apps"?"portfolio_view":"service_view");observer.unobserve(entry.target)}}},{threshold:0.15});for(const section of ["apps","servicos"]){const el=document.getElementById(section);if(el)observer.observe(el)}}
 })();

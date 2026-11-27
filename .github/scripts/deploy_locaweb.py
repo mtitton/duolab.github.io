@@ -8,8 +8,8 @@ from pathlib import Path
 # Publish only known web assets, never repository metadata or secrets.
 root = Path.cwd()
 allowed = {".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".webmanifest", ".xml", ".woff", ".woff2", ".avif"}
-files = [p for p in root.iterdir() if p.is_file() and (p.suffix.lower() in allowed or p.name == "robots.txt")]
-for folder in ("assets",):
+files = [p for p in root.iterdir() if p.is_file() and (p.suffix.lower() in allowed or p.name in {"robots.txt", ".htaccess"})]
+for folder in ("assets", "desenvolvimento-mobile", "sistemas-web", "ux-ui-design", "mvp", "integracoes", "manutencao", "projetos"):
     files.extend(p for p in (root / folder).rglob("*") if p.is_file() and not p.is_symlink() and p.suffix.lower() in allowed)
 files = [p for p in files if not p.is_symlink()]
 assert (root / "index.html").is_file()

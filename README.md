@@ -14,3 +14,6 @@ A branch main dispara o workflow de deploy SFTP para a Locaweb, usando os Secret
 
 ## Personalização
 Produtos e links das lojas em apps.js; estilo em style.css; contatos em index.html e contact.js; capturas reais em assets/screenshots. O formulário comercial encaminha a mensagem ao WhatsApp, sem backend próprio.
+
+## V5
+Páginas estáticas de serviços e portfólio com URLs próprias e metadados individuais. Atualize sitemap.xml ao adicionar rotas. O deploy inclui explicitamente os diretórios públicos. A página 404 personalizada na Locaweb depende do suporte a ErrorDocument. O Analytics mantém a coleta opcional por consentimento.

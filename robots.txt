@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mtitton.github.io/duolab.github.io/sitemap.xml

@@ -1,0 +1,17 @@
+{
+  "name": "Duolab",
+  "short_name": "Duolab",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0B0B0E",
+  "theme_color": "#0B0B0E",
+  "icons": [
+    {
+      "src": "./favicon-duolab-v4.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

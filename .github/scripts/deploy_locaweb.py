@@ -1,6 +1,8 @@
-import ftplib
+import base64
+import hashlib
+import posixpath
+import paramiko
 import os
-import ssl
 from pathlib import Path
 
 # Publish only known web assets, never repository metadata or secrets.
@@ -16,24 +18,32 @@ files.sort(key=lambda p: (p.name == "index.html", str(p)))
 host, user, password = (os.environ.get(k, "") for k in ("FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD"))
 if not all((host, user, password)):
     raise SystemExit("Missing FTP secrets.")
-with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=40) as ftp:
-    ftp.connect(host, 21)
-    ftp.auth()
-    ftp.login(user, password)
-    ftp.prot_p()
-    ftp.set_pasv(True)
-    ftp.cwd("public_html")
-    base = ftp.pwd()
-    for file in files:
-        rel = file.relative_to(root)
-        ftp.cwd(base)
-        for part in rel.parts[:-1]:
-            try:
-                ftp.cwd(part)
-            except ftplib.error_perm:
-                ftp.mkd(part)
-                ftp.cwd(part)
-        with file.open("rb") as data:
-            ftp.storbinary("STOR " + rel.name, data)
-        print("Published:", rel.as_posix())
+# Pin the ED25519 fingerprint observed during the successful SSH login.
+expected = "SHA256:rJWviXeGW7p3XecQgpua8f1SYS7pipTqPC8b1gfAO/c"
+transport = paramiko.Transport((host, 22))
+try:
+    transport.get_security_options().key_types = ["ssh-ed25519"]
+    transport.start_client(timeout=40)
+    key = transport.get_remote_server_key()
+    actual = "SHA256:" + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip("=")
+    if actual != expected:
+        raise SystemExit("SSH host fingerprint mismatch; verify with Locaweb before changing the pin.")
+    transport.auth_password(user, password, fallback=False)
+    with paramiko.SFTPClient.from_transport(transport) as sftp:
+        sftp.chdir("public_html")
+        base = sftp.getcwd()
+        for file in files:
+            rel = file.relative_to(root)
+            directory = base
+            for part in rel.parts[:-1]:
+                directory = posixpath.join(directory, part)
+                try:
+                    sftp.stat(directory)
+                except FileNotFoundError:
+                    sftp.mkdir(directory)
+            remote = posixpath.join(base, rel.as_posix())
+            sftp.put(str(file), remote, confirm=True)
+            print("Published:", rel.as_posix())
+finally:
+    transport.close()
 print("Upload completed; DNS and HTTPS must be checked separately.")

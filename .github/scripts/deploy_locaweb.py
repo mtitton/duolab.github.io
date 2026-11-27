@@ -19,7 +19,7 @@ host, user, password = (os.environ.get(k, "") for k in ("FTP_SERVER", "FTP_USERN
 if not all((host, user, password)):
     raise SystemExit("Missing FTP secrets.")
 # Pin the ED25519 fingerprint observed during the successful SSH login.
-expected = "SHA256:rJWviXeGW7p3XecQgpua8f1SYS7pipTqPC8b1gfAO/c"
+expected = "SHA256:rJWviXeGW7p3XecQgpua8flSYS7pipTqPC8blgfAO/c"
 transport = paramiko.Transport((host, 22))
 try:
     transport.get_security_options().key_types = ["ssh-ed25519"]

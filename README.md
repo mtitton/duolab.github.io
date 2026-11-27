@@ -1,9 +1,16 @@
-# Duolab — portfólio v2
+# Duolab — site institucional
 
-Site estático sem dependências. Abra index.html ou execute `python3 -m http.server 8000` (macOS) / `py -m http.server 8000` (Windows).
+Site oficial: https://duolabdigital.com.br/
 
-## GitHub Pages
-Envie os arquivos para a raiz do repositório público, branch main. Em Settings → Pages selecione Deploy from a branch, main, / (root). Salve.
+Contato comercial: contato@duolabdigital.com.br
+
+Suporte: suporte@duolabdigital.com.br
+
+## Desenvolvimento
+Site estático HTML, CSS e JavaScript. Execute `python3 -m http.server 8000` no macOS ou `py -m http.server 8000` no Windows.
+
+## Publicação
+A branch main dispara o workflow de deploy SFTP para a Locaweb, usando os Secrets FTP_SERVER, FTP_USERNAME e FTP_PASSWORD. O acesso SSH deve estar habilitado no painel da hospedagem durante a execução (janela de três horas). A chave do servidor é validada antes da autenticação. O GitHub Pages permanece como alternativa.
 
 ## Personalização
-Os produtos ficam em apps.js; cores e layout em style.css. Os mockups de interface são conceituais, não screenshots oficiais. Substitua por imagens reais antes da divulgação, se desejar. Os links conhecidos do Quando estão configurados; acrescente as URLs oficiais de Onde e Jadeu nos campos appStore e googlePlay. A marca e a paleta são propostas provisórias. Não há coleta própria de dados.
+Produtos e links das lojas em apps.js; estilo em style.css; contatos em index.html e contact.js; capturas reais em assets/screenshots. O formulário comercial encaminha a mensagem ao WhatsApp, sem backend próprio.
